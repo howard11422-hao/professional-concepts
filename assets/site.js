@@ -15,8 +15,8 @@ if(H){start();document.fonts.ready.then(()=>{fresh();measure()});addEventListene
 // 首頁：一次一題，填滿畫面
 if(window.TALKS===undefined&&typeof TALKS!=='undefined'){const N=TALKS.length,F=$('.fit');let cur=Math.floor(Math.random()*N); // 每次進首頁隨機一場開頭，之後依序輪播
  fresh=()=>{let lo=24,hi=340;while(hi-lo>1){const m=(lo+hi)/2;H.style.fontSize=m+'px';H.offsetHeight<=F.clientHeight&&H.scrollWidth<=F.clientWidth?lo=m:hi=m}H.style.fontSize=lo+'px'};
- const FADE=still?0:300,BP=$(".bar p"),BG=$(".hero .bg"),paint=u=>{if(!BG)return;const k=BG.dataset.u=u;if(!u){BG.style.backgroundImage="none";return}const im=new Image;im.onload=()=>{if(BG.dataset.u!==k)return;BG.classList.add("out");setTimeout(()=>{BG.style.backgroundImage=`url(${u})`;BG.classList.remove("out")},FADE)};im.src=u};
- let tm=0;const show=(i,now)=>{cur=(i+N)%N;const t=TALKS[cur];paint(t.p);clearTimeout(tm);
+ const FADE=still?0:300,BP=$(".bar p"),BG=$(".hero .bg"),paint=(u,q)=>{if(!BG)return;const k=BG.dataset.u=u;if(!u){BG.style.backgroundImage="none";return}const im=new Image;im.onload=()=>{if(BG.dataset.u!==k)return;BG.classList.add("out");setTimeout(()=>{BG.style.backgroundImage=`url(${u})`;BG.style.backgroundPosition=q||"50% 50%";BG.classList.remove("out")},FADE)};im.src=u};
+ let tm=0;const show=(i,now)=>{cur=(i+N)%N;const t=TALKS[cur];paint(t.p,t.q);clearTimeout(tm);
   const swap=()=>{H.innerHTML=t.t;$('.fit a').href=t.h;$('.bar b').textContent=t.w;$('.bar time').textContent=t.d;fresh();start();F.classList.remove('fade');BP.classList.remove('fade')};
   if(now||!FADE)swap();else{F.classList.add('fade');BP.classList.add('fade');tm=setTimeout(swap,FADE)}};
  const go=d=>{seen=performance.now();show(cur+d)};$('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);
